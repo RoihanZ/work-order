@@ -6,15 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "rm -rf .test-dist && npx tsc --project tsconfig.json --outDir .test-dist --module commonjs --moduleResolution node --noEmit false && node --test .test-dist/test/*.test.js",
+    "db:seed": "npx tsc --rootDir . --outDir .test-dist --module commonjs --moduleResolution node --esModuleInterop --skipLibCheck src/**/*.ts && node .test-dist/src/db/seed.js"
   },
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
